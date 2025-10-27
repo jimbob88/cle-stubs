@@ -1,0 +1,23 @@
+from _typeshed import Incomplete
+from cle.backends.backend import Backend as Backend, register_backend as register_backend
+from cle.backends.region import Section as Section, Segment as Segment
+from cle.errors import CLEError as CLEError, CLEInvalidBinaryError as CLEInvalidBinaryError
+
+class MinidumpMissingStreamError(Exception):
+    message: Incomplete
+    stream: Incomplete
+    def __init__(self, stream, message=None) -> None: ...
+
+class Minidump(Backend):
+    is_default: bool
+    os: str
+    supports_nx: bool
+    wow64: bool
+    def __init__(self, *args, **kwargs) -> None: ...
+    def close(self) -> None: ...
+    @staticmethod
+    def is_compatible(stream): ...
+    @property
+    def threads(self): ...
+    def thread_registers(self, thread=None): ...
+    def get_thread_registers_by_id(self, thread_id): ...

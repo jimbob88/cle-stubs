@@ -1,0 +1,46 @@
+from _typeshed import Incomplete
+from cle.backends.region import Section as Section, Segment as Segment
+
+def maybedecode(string): ...
+
+class ELFSegment(Segment):
+    flags: Incomplete
+    relro: Incomplete
+    def __init__(self, readelf_seg, relro: bool = False) -> None: ...
+    @property
+    def is_readable(self): ...
+    @property
+    def is_writable(self): ...
+    @property
+    def is_executable(self): ...
+    @property
+    def is_relro(self): ...
+
+class ELFSection(Section):
+    SHF_WRITE: int
+    SHF_ALLOC: int
+    SHF_EXECINSTR: int
+    SHF_STRINGS: int
+    SHT_NULL: str
+    type: Incomplete
+    entsize: Incomplete
+    flags: Incomplete
+    link: Incomplete
+    info: Incomplete
+    align: Incomplete
+    remap_offset: Incomplete
+    def __init__(self, readelf_sec, remap_offset: int = 0) -> None: ...
+    @property
+    def is_readable(self): ...
+    @property
+    def is_active(self): ...
+    @property
+    def is_writable(self): ...
+    @property
+    def occupies_memory(self): ...
+    @property
+    def is_executable(self): ...
+    @property
+    def is_strings(self): ...
+    @property
+    def only_contains_uninitialized_data(self): ...

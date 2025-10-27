@@ -1,0 +1,19 @@
+from _typeshed import Incomplete
+from cle.backends.region import Segment as Segment
+
+class MachOSegment(Segment):
+    segname: Incomplete
+    nsect: Incomplete
+    sections: Incomplete
+    flags: Incomplete
+    initprot: Incomplete
+    maxprot: Incomplete
+    def __init__(self, offset, vaddr, size, vsize, segname, nsect, sections, flags, initprot, maxprot) -> None: ...
+    def get_section_by_name(self, name): ...
+    def __getitem__(self, item): ...
+    @property
+    def is_readable(self): ...
+    @property
+    def is_writable(self): ...
+    @property
+    def is_executable(self): ...

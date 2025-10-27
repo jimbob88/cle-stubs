@@ -8,6 +8,7 @@ from cle.backends import Section as Section, Segment as Segment
 from cle.errors import CLEError as CLEError, CLEOperationError as CLEOperationError
 from cle.loader import Loader as Loader
 from cle.memory import Clemory as Clemory
+from cle.backends.elf.regions import ELFSection
 from typing import Any, BinaryIO
 
 log: Incomplete
@@ -28,7 +29,9 @@ class ExceptionHandling:
     handler_addr: Incomplete
     type: Incomplete
     func_addr: Incomplete
-    def __init__(self, start_addr, size, handler_addr=None, type_=None, func_addr=None) -> None: ...
+    def __init__(
+        self, start_addr, size, handler_addr=None, type_=None, func_addr=None
+    ) -> None: ...
 
 class Backend:
     is_default: bool
@@ -39,7 +42,7 @@ class Backend:
     unpacked_name: str | None
     is_main_bin: Incomplete
     has_memory: Incomplete
-    sections_map: Incomplete
+    sections_map: dict[str, ELFSection]
     symbols: Incomplete
     imports: dict[str, Relocation]
     resolved_imports: Incomplete
@@ -74,7 +77,19 @@ class Backend:
     provides: Incomplete
     memory: Clemory
     cached_content: bytes | None
-    def __init__(self, binary, binary_stream, loader=None, is_main_bin: bool = False, entry_point=None, arch=None, base_addr=None, force_rebase: bool = False, has_memory: bool = True, **kwargs) -> None: ...
+    def __init__(
+        self,
+        binary,
+        binary_stream,
+        loader=None,
+        is_main_bin: bool = False,
+        entry_point=None,
+        arch=None,
+        base_addr=None,
+        force_rebase: bool = False,
+        has_memory: bool = True,
+        **kwargs,
+    ) -> None: ...
     @property
     def arch(self) -> archinfo.Arch: ...
     @property

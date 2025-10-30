@@ -9,7 +9,8 @@ from cle.errors import CLEError as CLEError, CLEOperationError as CLEOperationEr
 from cle.loader import Loader as Loader
 from cle.memory import Clemory as Clemory
 from cle.backends.elf.regions import ELFSection
-from typing import Any, BinaryIO
+from cle.backends.elf.symbol import ELFSymbol
+from typing import Any, BinaryIO, MutableSequence
 
 log: Incomplete
 
@@ -43,7 +44,7 @@ class Backend:
     is_main_bin: Incomplete
     has_memory: Incomplete
     sections_map: dict[str, ELFSection]
-    symbols: Incomplete
+    symbols: MutableSequence[ELFSymbol]
     imports: dict[str, Relocation]
     resolved_imports: Incomplete
     relocs: list[Relocation]
